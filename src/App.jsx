@@ -1,8 +1,20 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom"
+import Layout from "./Layout"
+import Home from "./pages/Home"
+import AboutUs from "./pages/AboutUs"
+import Checkout from "./pages/Checkout"
+
 function App() {
   return (
-    <h1 class="text-3xl font-bold">
-    Hello world!
-  </h1>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Layout/>}>
+          <Route element={<Home/>} />
+          <Route path="/about" element={<AboutUs/>} />
+          <Route path="/checkout" element={<Checkout/>} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
 
